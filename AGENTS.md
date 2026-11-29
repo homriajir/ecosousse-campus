@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The app is a design board: src/routes/index.tsx renders every EcoSousse screen in 390x844 phone frames; screens live in src/components/eco/. Why: the user asked for a Figma-style screen set, delivered as a clickable prototype.
+- Copy is inline via the `useT()` helper `t(en, fr, ar)` from src/components/eco/i18n.tsx; each Phone sets dir="rtl" for Arabic. Why: three languages per string without a key registry.
+- Use logical spacing (ms/me/start/end) and `rtl:` variants for arrows. Why: Arabic frames must mirror.
