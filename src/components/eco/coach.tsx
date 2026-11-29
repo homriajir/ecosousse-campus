@@ -4,6 +4,7 @@ import { CalendarDays, MapPin, QrCode, Check, Maximize, FileDown, Loader2, Shiel
 import { Phone, Mascot, Star, Blob, Title, Btn, Chip, Bar, Ring, Card, Toggle, Stepper, Toast, Progress3, THEMES, type Theme } from "./ui";
 import { Confetti } from "./participant";
 import { useT } from "./i18n";
+import { HelpMeWrite } from "./bulle";
 import { cn } from "@/lib/utils";
 
 const ALL: Theme[] = ["water", "waste", "energy", "mobility", "food"];
@@ -97,6 +98,7 @@ export function CreatePreview({ launched: l0 = false }: { launched?: boolean }) 
           </div>
           <p className="mt-3 flex items-center gap-2 text-[15px] font-bold"><Users size={18} />{t("Collective gauge", "Jauge collective", "مقياس جماعي")}</p>
         </div>
+        {!launched && <HelpMeWrite kind="challenge" />}
         {launched ? <div className="rounded-[28px] bg-white p-4 text-center font-display text-[22px] font-extrabold outline-ink shadow-hard animate-pop">{t("Challenge launched!", "Défi lancé !", "تم إطلاق التحدي!")}</div>
           : <Btn className="mt-auto" onClick={() => setLaunched(true)}>{t("Launch challenge", "Lancer le défi", "أطلق التحدي")}</Btn>}
       </div>
@@ -114,7 +116,8 @@ export function NewAction({ published: p0 = false }: { published?: boolean }) {
           <label className="text-[15px] font-bold">{t("Title", "Titre", "العنوان")}<input defaultValue={t("Cafeteria sorting", "Tri à la cafétéria", "الفرز في المطعم")} className="mt-1 h-12 w-full rounded-full bg-muted px-4 text-[16px] outline-ink" /></label>
           <label className="text-[15px] font-bold">{t("Date", "Date", "التاريخ")}<input type="datetime-local" defaultValue="2026-12-03T12:00" className="mt-1 h-12 w-full rounded-full bg-muted px-4 text-[16px] outline-ink" /></label>
         </Card>
-        <div className="relative h-[150px] overflow-hidden rounded-[28px] bg-white outline-ink">
+        <HelpMeWrite kind="action" />
+        <div className="relative h-[96px] overflow-hidden rounded-[28px] bg-white outline-ink">
           <svg className="absolute inset-0 size-full" aria-hidden><path d="M0 70 H400 M120 0 V160 M260 0 V160" stroke="var(--muted)" strokeWidth="14" /></svg>
           <div className="absolute start-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-waste outline-ink shadow-hard-sm rtl:translate-x-1/2"><MapPin /></div>
           <span className="absolute bottom-2 start-3 rounded-full bg-white px-3 py-1 text-[14px] font-bold outline-ink">{t("ISSAT cafeteria", "Cafétéria ISSAT", "مطعم ISSAT")}</span>

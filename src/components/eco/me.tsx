@@ -4,6 +4,7 @@ import * as Slider from "@radix-ui/react-slider";
 import { Phone, Mascot, Star, Blob, Title, Btn, Chip, Bar, Linkish, Card, Sheet, Toggle, BadgeTile, GestureCard, type Theme } from "./ui";
 import { Confetti } from "./participant";
 import { useT } from "./i18n";
+import { BulleFab, BulleSettings } from "./bulle";
 import { cn } from "@/lib/utils";
 
 export function ContractScreen({ signed: s0 = false }: { signed?: boolean | undefined }) {
@@ -12,6 +13,7 @@ export function ContractScreen({ signed: s0 = false }: { signed?: boolean | unde
   return (
     <Phone label={s0 ? "My contract · signed" : "My contract"}>
       {signed && <Confetti />}
+      <BulleFab ctx="contract" />
       <div className="flex flex-col gap-4 px-6 pt-2">
         <Title>{t("My weekly contract", "Mon contrat de la semaine", "عقدي الأسبوعي")}</Title>
         <div className="flex gap-2">{[t("Light", "Léger", "خفيف"), t("Medium", "Moyen", "متوسط"), t("Ambitious", "Ambitieux", "طموح")].map((l, i) => <Chip key={l} selected={lvl === i} onClick={() => setLvl(i)}>{l}</Chip>)}</div>
@@ -148,6 +150,7 @@ export function SettingsScreen({ onLang }: { onLang?: (l: "en" | "fr" | "ar") =>
         <div className="flex min-h-14 items-center rounded-[20px] bg-white px-4 outline-ink"><span className="flex-1 text-[16px] font-bold">{t("Dark mode", "Mode sombre", "الوضع الداكن")}</span><Toggle on={dark} onChange={setDark} /></div>
         <div className="flex min-h-14 items-center rounded-[20px] bg-white px-4 outline-ink"><span className="flex-1 text-[16px] font-bold">{t("Daily tip time", "Heure du conseil", "وقت النصيحة")}</span><input type="time" defaultValue="08:30" className="h-12 rounded-full bg-muted px-3 font-bold outline-ink" /></div>
         <div className="flex min-h-14 items-center rounded-[20px] bg-white px-4 outline-ink"><span className="flex-1 text-[16px] font-bold">{t("Reminders", "Rappels", "التذكيرات")}</span><Toggle on={rem} onChange={setRem} /></div>
+        <BulleSettings />
         <Btn className="mt-2">{t("Demo mode: switch to coach", "Mode démo : passer coach", "وضع العرض: التحويل للمدرّب")}</Btn>
       </div>
     </Phone>

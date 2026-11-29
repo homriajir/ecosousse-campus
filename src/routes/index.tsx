@@ -8,9 +8,10 @@ import { LivingCampus, Rewards, MapScreen, AIAdvice, WhySheet, AILoading, AIUnav
 import { ContractScreen, WeeklyRecap, MeScreen, BadgeSheet, Privacy, SettingsScreen } from "@/components/eco/me";
 import { CoachHome, CreateTheme, CreateGoal, CreatePreview, NewAction, Attendance, Report, FinalReport, Mission } from "@/components/eco/coach";
 import { Mascot } from "@/components/eco/ui";
+import { BulleCtx, BulleScreen, WorkshopDetail } from "@/components/eco/bulle";
 import { cn } from "@/lib/utils";
 
-const SECTIONS = ["components", "onboarding", "daily", "campus", "me", "coach", "states"] as const;
+const SECTIONS = ["components", "onboarding", "daily", "campus", "me", "coach", "bulle", "states"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export const Route = createFileRoute("/")({
@@ -31,11 +32,12 @@ export const Route = createFileRoute("/")({
   component: Board,
 });
 
-const LABELS: Record<Section, string> = { components: "Components", onboarding: "Onboarding", daily: "Daily use", campus: "Campus & AI", me: "Contract & Me", coach: "Coach", states: "States" };
+const LABELS: Record<Section, string> = { components: "Components", onboarding: "Onboarding", daily: "Daily use", campus: "Campus & AI", me: "Contract & Me", coach: "Coach", bulle: "Bulle AI", states: "States" };
 
 function Board() {
   const { s = "onboarding" } = Route.useSearch();
   const [lang, setLang] = useState<Lang>("en");
+  const [bulleOn, setBulleOn] = useState(true);
   const screens: Record<Section, ReactNode> = {
     components: <ComponentsPage />,
     onboarding: <><LanguageScreen /><Q1 /><Q2 /><Q3 /><ConsentScreen /></>,
@@ -43,10 +45,12 @@ function Board() {
     campus: <><LivingCampus /><Rewards /><MapScreen /><AIAdvice /><AIAdvice menu="postpone" /><AIAdvice menu="more" /><WhySheet /><AILoading /><AIUnavailable /></>,
     me: <><ContractScreen /><ContractScreen signed /><WeeklyRecap /><MeScreen /><BadgeSheet /><Privacy /><Privacy dialog /><SettingsScreen onLang={setLang} /><HomeScreen label="Home · dark" dark /><MeScreen label="Me · dark" dark /></>,
     coach: <><CoachHome /><CreateTheme /><CreateGoal /><CreatePreview /><CreatePreview launched /><NewAction /><NewAction published /><Attendance /><Report /><FinalReport /><Mission /></>,
+    bulle: <><HomeScreen label="Home · Bulle button" /><ContractScreen /><ChallengeDetail /><WorkshopDetail /><BulleScreen ctx="contract" view="chat" label="Bulle · contract chat" /><BulleScreen ctx="workshop" view="chat" label="Bulle · workshop chat" /><BulleScreen ctx="challenge" view="chat" label="Bulle · challenge chat" /><BulleScreen ctx="contract" view="thinking" label="Bulle · thinking" /><BulleScreen ctx="contract" view="answer" label="Bulle · answer" /><BulleScreen ctx="workshop" view="answer" label="Bulle · answer (workshop)" /><BulleScreen ctx="contract" view="why" label="Bulle · why this answer" /><BulleScreen ctx="contract" view="unavailable" label="Bulle · unavailable" /><BulleScreen ctx="contract" view="offline" label="Bulle · offline" /><BulleScreen ctx="home" view="answer" label="Bulle · dark" dark /><SettingsScreen onLang={setLang} /><CreatePreview /><NewAction /></>,
     states: <><HomeScreen label="Empty" variant="empty" /><HomeScreen label="Offline" variant="offline" /><HomeScreen label="Synced" variant="synced" /><HomeScreen label="Sync error" variant="error" /><HomeScreen label="Paused contract" variant="paused" /><HomeScreen label="Finished challenge" variant="finished" /><HomeScreen label="Full workshop" variant="fullws" /></>,
   };
   return (
     <LangContext.Provider value={lang}>
+      <BulleCtx.Provider value={{ on: bulleOn, setOn: setBulleOn }}>
       <div className="min-h-screen text-ink">
         <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream">
           <div className="flex flex-wrap items-center gap-4 px-8 py-4">
@@ -65,6 +69,7 @@ function Board() {
         </header>
         <main className="flex flex-wrap gap-10 p-8">{screens[s]}</main>
       </div>
+      </BulleCtx.Provider>
     </LangContext.Provider>
   );
 }

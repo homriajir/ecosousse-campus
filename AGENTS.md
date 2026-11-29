@@ -33,3 +33,4 @@ use the editor.
 - The app is a design board: src/routes/index.tsx renders every EcoSousse screen in 390x844 phone frames; screens live in src/components/eco/. Why: the user asked for a Figma-style screen set, delivered as a clickable prototype.
 - Copy is inline via the `useT()` helper `t(en, fr, ar)` from src/components/eco/i18n.tsx; each Phone sets dir="rtl" for Arabic. Why: three languages per string without a key registry.
 - Use logical spacing (ms/me/start/end) and `rtl:` variants for arrows. Why: Arabic frames must mirror.
+- Bulle AI assistant lives in src/components/eco/bulle.tsx; its on/off state is BulleCtx provided by the board, and answers are scripted (no live AI). Why: prototype only; lavender (--ai) is reserved for AI surfaces.

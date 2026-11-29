@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Lightbulb, Pencil, Undo2, ArrowLeft, QrCode, Camera, Nfc, Moon, WifiOff, RefreshCw, Check, Pause, Users, CalendarDays, Bell, Sparkles } from "lucide-react";
 import { Phone, Mascot, Star, Blob, Title, Btn, Chip, GestureCard, Bar, Toast, Sheet, Ring, Linkish, Card, Toggle, THEMES, type Theme } from "./ui";
 import { useT } from "./i18n";
+import { BulleFab } from "./bulle";
 import { cn } from "@/lib/utils";
 
 function DayChips({ dark }: { dark?: boolean | undefined }) {
@@ -24,6 +25,7 @@ export function HomeScreen({ variant = "base", label, dark }: { variant?: HomeVa
   const paused = variant === "paused";
   return (
     <Phone label={label} nav="p" navActive={0} dark={dark}>
+      <BulleFab ctx="home" nav />
       <Star className="end-20 top-0" size={80} />
       {variant === "finished" && <Confetti />}
       <div className="flex flex-col gap-3 px-6 pt-1">
@@ -214,6 +216,7 @@ export function ChallengeDetail({ signed: s0 = false }: { signed?: boolean | und
   return (
     <Phone label={s0 ? "Challenge detail · signed up" : "Challenge detail"} bg="bg-waste">
       <Star className="start-4 top-24" size={100} /><Blob className="end-0 top-10" />
+      {!sheet && <BulleFab ctx="challenge" />}
       <div className="flex flex-col items-center gap-4 px-6 pt-2">
         <button aria-label="back" className="grid size-12 place-items-center self-start rounded-full bg-white outline-ink"><ArrowLeft className="rtl:rotate-180" /></button>
         <Title className="text-center">{t("Zero-plastic campus", "Campus zéro plastique", "حرم بلا بلاستيك")}</Title>
